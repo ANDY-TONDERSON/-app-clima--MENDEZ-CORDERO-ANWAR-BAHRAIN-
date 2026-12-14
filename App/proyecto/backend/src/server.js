@@ -15,6 +15,11 @@ app.use(express.json());
 app.use('/api/weather', weatherRoutes);
 app.use('/api/search', searchRoutes); // 👈 NUEVO
 
+// Health check: lo usa el ping programado para mantener el servicio despierto
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', uptime: process.uptime() });
+});
+
 // Manejo de errores
 app.use(errorHandler);
 

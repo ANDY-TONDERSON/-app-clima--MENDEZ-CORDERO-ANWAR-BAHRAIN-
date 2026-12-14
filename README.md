@@ -9,6 +9,8 @@ El clima se obtiene de la API de **OpenWeatherMap** a través de un backend prop
 **Node.js + Express**, que guarda las respuestas en una caché **SQLite** para no repetir
 llamadas a la API.
 
+**Demo en vivo:** https://andytonderson.github.io/weather-app-tecnm/
+
 
 ## Funcionalidades
 
@@ -27,7 +29,7 @@ Además, está preparada para futuras ampliaciones, como pronósticos extendidos
 
 ```
 App/proyecto/
-├── src/            # Frontend React (componentes, estilos, datos de ejemplo)
+├── src/            # Frontend React (componentes, estilos, config.js)
 ├── public/
 ├── backend/        # API Express + caché SQLite
 │   ├── src/
@@ -68,10 +70,10 @@ Si no aparece, mantén presionada la tecla **Shift** mientras haces clic derecho
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/ANDY-TONDERSON/-app-clima--MENDEZ-CORDERO-ANWAR-BAHRAIN-.git
+git clone https://github.com/ANDY-TONDERSON/weather-app-tecnm.git
 
 # Entrar a la carpeta del frontend
-cd "-app-clima--MENDEZ-CORDERO-ANWAR-BAHRAIN-/App/proyecto"
+cd weather-app-tecnm/App/proyecto
 
 # Instalar dependencias del frontend
 npm install
@@ -83,7 +85,7 @@ npm run dev
 3. En otra terminal, levanta el backend:
 
 ```bash
-cd "-app-clima--MENDEZ-CORDERO-ANWAR-BAHRAIN-/App/proyecto/backend"
+cd weather-app-tecnm/App/proyecto/backend
 
 # Instalar dependencias del backend
 npm install
@@ -111,10 +113,9 @@ El backend necesita una API key de [OpenWeatherMap](https://openweathermap.org/a
 | `CACHE_TTL_MINUTES` | Minutos que dura la caché del clima | `10` |
 
 > **Nota de seguridad:** este repositorio tuvo una API key real dentro de un archivo
-> `.env` versionado. Fue eliminada del árbol de trabajo y ahora `.env` está en
-> `.gitignore`, pero **la key debe considerarse comprometida y revocada** desde el
-> panel de OpenWeatherMap, porque sigue existiendo en el historial de Git.
-
+> `.env` versionado. Fue eliminada del árbol de trabajo, se reescribió el historial
+> para sacarla de todos los commits y `.env` quedó en `.gitignore`. Aun así, la key
+> debe considerarse **comprometida y revocada** desde el panel de OpenWeatherMap.
 
 ## Endpoints de la API
 
@@ -122,3 +123,40 @@ El backend necesita una API key de [OpenWeatherMap](https://openweathermap.org/a
 |---|---|---|
 | `GET` | `/api/weather?location=<ciudad>` | Clima actual, tarjetas y pronóstico de 24 h |
 | `GET` | `/api/search?query=<texto>` | Búsqueda de ciudades (geocoding) |
+| `GET` | `/health` | Health check (lo usa el ping de mantenimiento) |
+
+
+## Despliegue
+
+El proyecto se publica en dos piezas, porque GitHub Pages solo sirve archivos estáticos
+y no puede ejecutar Express:
+
+| Pieza | Plataforma | URL |
+|---|---|---|
+| Frontend (React) | GitHub Pages | https://andytonderson.github.io/weather-app-tecnm/ |
+| Backend (Express) | Render (plan free) | https://weather-app-tecnm-api.onrender.com |
+
+### Frontend en GitHub Pages
+
+Se despliega solo con `.github/workflows/deploy-pages.yml` en cada push a `main`.
+Vite compila con `base: '/weather-app-tecnm/'` para que los assets resuelvan bajo el
+subdirectorio del repo.
+
+### Backend en Render
+
+1. Entra a [render.com](https://render.com) → **New** → **Blueprint**.
+2. Conecta este repositorio: Render detecta `render.yaml` y crea el servicio.
+3. En el dashboard del servicio define `OPENWEATHER_API_KEY` con tu key.
+
+El plan free duerme el servicio tras 15 minutos sin tráfico. El workflow
+`.github/workflows/keep-alive.yml` le hace un ping cada 10 minutos para mantenerlo
+despierto, así el link del portafolio carga rápido.
+
+### Variables configurables en GitHub
+
+Settings → Secrets and variables → Actions → **Variables**:
+
+| Variable | Uso |
+|---|---|
+| `VITE_API_URL` | URL del backend, se inyecta al compilar el frontend |
+| `RENDER_API_URL` | URL del backend, la usa el ping de `keep-alive.yml` |

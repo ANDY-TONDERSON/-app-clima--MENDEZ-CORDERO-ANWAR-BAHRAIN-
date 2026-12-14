@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_URL } from "./config.js";
 import Sidebar from "./components/Sidebar.jsx";
 import CurrentWeather from "./components/CurrentWeather";
 import WeatherCard from "./components/WeatherCard";
@@ -20,7 +21,7 @@ function App() {
     setErrorMsg("");
 
     const res = await fetch(
-      `http://localhost:4000/api/weather?location=${encodeURIComponent(
+      `${API_URL}/api/weather?location=${encodeURIComponent(
         location.trim()
       )}`
     );

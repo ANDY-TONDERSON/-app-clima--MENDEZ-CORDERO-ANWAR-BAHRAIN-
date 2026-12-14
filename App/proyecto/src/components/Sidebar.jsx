@@ -1,5 +1,6 @@
 // frontend/src/Sidebar.jsx
 import React, { useState, useRef, useEffect } from "react";
+import { API_URL } from "../config.js";
 
 const Sidebar = ({ onLocationChange }) => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -24,7 +25,7 @@ const Sidebar = ({ onLocationChange }) => {
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(
-          `http://localhost:4000/api/search?query=${encodeURIComponent(
+          `${API_URL}/api/search?query=${encodeURIComponent(
             searchQuery.trim()
           )}`
         );

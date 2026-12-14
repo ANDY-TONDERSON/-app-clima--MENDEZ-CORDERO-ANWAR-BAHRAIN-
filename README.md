@@ -135,7 +135,7 @@ y no puede ejecutar Express:
 | Pieza | Plataforma | URL |
 |---|---|---|
 | Frontend (React) | GitHub Pages | https://andy-tonderson.github.io/weather-app-tecnm/ |
-| Backend (Express) | Render (plan free) | https://weather-app-tecnm-api.onrender.com |
+| API (OpenWeather) | Netlify Functions | _(URL del proyecto de Netlify)_ |
 
 ### Frontend en GitHub Pages
 
@@ -143,11 +143,24 @@ Se despliega solo con `.github/workflows/deploy-pages.yml` en cada push a `main`
 Vite compila con `base: '/weather-app-tecnm/'` para que los assets resuelvan bajo el
 subdirectorio del repo.
 
-### Backend en Render
+### API en Netlify Functions
 
-1. Entra a [render.com](https://render.com) → **New** → **Blueprint**.
-2. Conecta este repositorio: Render detecta `render.yaml` y crea el servicio.
-3. En el dashboard del servicio define `OPENWEATHER_API_KEY` con tu key.
+El backend Express no puede correr en GitHub Pages, así que la API vive en
+Netlify Functions: `netlify/functions/weather.mjs` y `search.mjs`, con la lógica
+de `App/proyecto/backend/src/services/openWeatherService.js` portada sin SQLite
+(las funciones serverless no tienen disco persistente).
+
+`netlify.toml` expone `/api/weather` y `/api/search` como rutas públicas, y el
+sitio se limita a la API (el frontend sigue en Pages).
+
+Variable de entorno necesaria en Netlify (Project configuration → Environment
+variables): `OPENWEATHER_API_KEY`.
+
+### Alternativa: Backend en Render
+
+`render.yaml` sigue en el repo por si prefieres un servidor Express normal. En
+ese caso define también `RENDER_API_URL` y reactiva el `schedule` de
+`.github/workflows/keep-alive.yml` para que el plan free no se duerma.
 
 El plan free duerme el servicio tras 15 minutos sin tráfico. El workflow
 `.github/workflows/keep-alive.yml` le hace un ping cada 10 minutos para mantenerlo

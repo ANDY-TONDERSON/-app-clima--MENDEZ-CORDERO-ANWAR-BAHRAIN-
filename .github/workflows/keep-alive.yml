@@ -9,8 +9,11 @@ name: Mantener despierto el backend
 # Settings > Secrets and variables > Actions > Variables
 
 on:
-  schedule:
-    - cron: '*/10 * * * *'
+  # Sin 'schedule' a proposito: la API corre en Netlify Functions, que no
+  # duerme. Si vuelves a Render, descomenta el cron de abajo y define
+  # RENDER_API_URL en las variables del repo.
+  # schedule:
+  #   - cron: '*/10 * * * *'
   workflow_dispatch:
 
 jobs:

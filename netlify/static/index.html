@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App del Clima - API</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        max-width: 46rem;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+        line-height: 1.6;
+      }
+      code { background: rgba(127, 127, 127, 0.18); padding: 0.15em 0.4em; border-radius: 4px; }
+      li { margin-bottom: 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <h1>App del Clima &mdash; API</h1>
+    <p>
+      Este dominio solo expone la API. La aplicación se encuentra en
+      <a href="https://andy-tonderson.github.io/weather-app-tecnm/"
+        >andy-tonderson.github.io/weather-app-tecnm/</a
+      >.
+    </p>
+    <h2>Endpoints</h2>
+    <ul>
+      <li><code>GET /api/weather?location=Cancun</code></li>
+      <li><code>GET /api/search?query=Canc</code></li>
+    </ul>
+    <p>
+      Datos de <a href="https://openweathermap.org/">OpenWeatherMap</a>. Proyecto del
+      TECNM Cancún.
+    </p>
+  </body>
+</html>

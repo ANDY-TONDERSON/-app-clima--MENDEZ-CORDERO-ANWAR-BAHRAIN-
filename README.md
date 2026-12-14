@@ -111,6 +111,7 @@ El backend necesita una API key de [OpenWeatherMap](https://openweathermap.org/a
 | `OPENWEATHER_API_KEY` | API key de OpenWeatherMap | *(obligatoria)* |
 | `PORT` | Puerto del servidor Express | `4000` |
 | `CACHE_TTL_MINUTES` | Minutos que dura la caché del clima | `10` |
+| `ALLOWED_ORIGINS` | Orígenes autorizados a llamar la API (separados por comas) | Pages + `localhost:5173`/`4173` |
 
 > **Nota de seguridad:** este repositorio tuvo una API key real dentro de un archivo
 > `.env` versionado. Fue eliminada del árbol de trabajo, se reescribió el historial

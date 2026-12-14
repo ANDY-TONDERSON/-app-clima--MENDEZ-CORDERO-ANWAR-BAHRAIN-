@@ -8,7 +8,25 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-app.use(cors());
+// Origenes autorizados a llamar la API desde el navegador.
+// Por defecto: el sitio de GitHub Pages y los puertos de desarrollo de Vite.
+// Se pueden ampliar con la variable ALLOWED_ORIGINS (lista separada por comas).
+const DEFAULT_ORIGINS = [
+  'https://andy-tonderson.github.io',
+  'http://localhost:5173',
+  'http://localhost:4173'
+];
+
+const fromEnv = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: fromEnv.length > 0 ? fromEnv : DEFAULT_ORIGINS
+  })
+);
 app.use(express.json());
 
 // Rutas

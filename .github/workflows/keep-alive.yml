@@ -1,0 +1,33 @@
+name: Mantener despierto el backend
+
+# Render (plan free) duerme el servicio tras 15 minutos sin trafico.
+# Este ping cada 10 minutos lo mantiene despierto para que el link del
+# portafolio cargue rapido.
+#
+# Requiere la variable RENDER_API_URL, por ejemplo:
+#   https://weather-app-tecnm-api.onrender.com
+# Settings > Secrets and variables > Actions > Variables
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping a /health
+        env:
+          API_URL: ${{ vars.RENDER_API_URL }}
+        run: |
+          if [ -z "$API_URL" ]; then
+            echo "::warning::Falta la variable RENDER_API_URL; el ping no se ejecuta."
+            exit 0
+          fi
+
+          echo "Ping a $API_URL/health"
+          # -m 90: el arranque en frio de Render puede tardar ~1 minuto
+          curl -sS -m 90 -f "$API_URL/health"
+          echo ""
+          echo "Servicio despierto."

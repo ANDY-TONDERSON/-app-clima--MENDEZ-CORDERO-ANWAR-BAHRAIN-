@@ -9,7 +9,7 @@ El clima se obtiene de la API de **OpenWeatherMap** a través de un backend prop
 **Node.js + Express**, que guarda las respuestas en una caché **SQLite** para no repetir
 llamadas a la API.
 
-**Demo en vivo:** https://andytonderson.github.io/weather-app-tecnm/
+**Demo en vivo:** https://andy-tonderson.github.io/weather-app-tecnm/
 
 
 ## Funcionalidades
@@ -133,7 +133,7 @@ y no puede ejecutar Express:
 
 | Pieza | Plataforma | URL |
 |---|---|---|
-| Frontend (React) | GitHub Pages | https://andytonderson.github.io/weather-app-tecnm/ |
+| Frontend (React) | GitHub Pages | https://andy-tonderson.github.io/weather-app-tecnm/ |
 | Backend (Express) | Render (plan free) | https://weather-app-tecnm-api.onrender.com |
 
 ### Frontend en GitHub Pages

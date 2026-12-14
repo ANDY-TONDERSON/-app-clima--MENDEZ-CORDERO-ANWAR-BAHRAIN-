@@ -1,0 +1,23 @@
+# Configuracion de Netlify: este sitio solo aloja la API (backend).
+# El frontend se publica aparte en GitHub Pages:
+#   https://andy-tonderson.github.io/weather-app-tecnm/
+
+[build]
+  publish = "netlify/static"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Rutas publicas equivalentes a las del backend original en Express.
+[[redirects]]
+  from = "/api/weather"
+  to = "/.netlify/functions/weather"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/search"
+  to = "/.netlify/functions/search"
+  status = 200
+  force = true
